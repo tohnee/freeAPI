@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeAPI — API Reference</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a25;
+      --bg-card-hover: #22222f;
+      --bg-elevated: #252535;
+      --text-primary: #f0f0f5;
+      --text-secondary: #a0a0b8;
+      --text-muted: #6a6a80;
+      --accent: #c084fc;
+      --accent-hover: #a855f7;
+      --accent-glow: rgba(192, 132, 252, 0.15);
+      --accent-gradient: linear-gradient(135deg, #c084fc, #818cf8);
+      --green: #34d399;
+      --red: #f87171;
+      --orange: #fb923c;
+      --border: #2a2a3a;
+      --border-hover: #3a3a50;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono-font: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-primary);
+      font-family: var(--font);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Top nav bar ── */
+    .swagger-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+    }
+
+    .swagger-nav-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .swagger-nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .swagger-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swagger-nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+
+    .swagger-nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    .swagger-nav-links a.active {
+      color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* ── Swagger UI overrides ── */
+    .swagger-ui {
+      font-family: var(--font);
+      color: var(--text-primary);
+      margin-top: 64px;
+    }
+
+    .swagger-ui .topbar { display: none; }
+
+    .swagger-ui .info {
+      margin: 40px 0;
+      padding: 0;
+    }
+
+    .swagger-ui .info .title {
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+    }
+
+    .swagger-ui .info .title small {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      top: -6px;
+      position: relative;
+    }
+
+    .swagger-ui .info .description {
+      font-family: var(--font);
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .swagger-ui .info .description p { color: var(--text-secondary); }
+
+    .swagger-ui .info .base-url,
+    .swagger-ui .info ul li {
+      font-family: var(--mono-font);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .swagger-ui .info .base-url { color: var(--accent); }
+    .swagger-ui .info hgroup.main { margin-bottom: 16px; }
+    .swagger-ui .info li a { color: var(--accent); }
+    .swagger-ui .info li a:hover { color: var(--accent-hover); }
+    .swagger-ui .info .title small.version-stamp { background: var(--accent-glow); color: var(--accent); }
+
+    .swagger-ui .scheme-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: none;
+      margin: 16px 0 32px;
+    }
+
+    .swagger-ui .scheme-container label {
+      font-family: var(--font);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .swagger-ui .servers > label select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 13px;
+      padding: 8px 32px 8px 12px;
+    }
+
+    .swagger-ui .servers > label select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .swagger-ui .btn.authorize {
+      background: var(--accent-glow);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      color: var(--accent);
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      padding: 8px 18px;
+      transition: all 0.2s;
+    }
+
+    .swagger-ui .btn.authorize:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .swagger-ui .btn.authorize svg { fill: var(--accent); }
+    .swagger-ui .btn.authorize:hover svg { fill: #fff; }
+
+    .swagger-ui .wrapper {
+      max-width: 1460px;
+      padding: 0 24px;
+      margin: 0 auto;
+    }
+
+    .swagger-ui .opblock-tag {
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .swagger-ui .opblock-tag:hover { background: transparent; }
+    .swagger-ui .opblock-tag small { color: var(--text-muted); font-weight: 400; }
+    .swagger-ui .opblock-tag .nostyle svg { fill: var(--text-muted); }
+
+    .swagger-ui .opblock {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      margin: 8px 0;
+      box-shadow: none;
+      transition: border-color 0.2s;
+    }
+
+    .swagger-ui .opblock:hover { border-color: var(--border-hover); }
+
+    .swagger-ui .opblock.opblock-get {
+      border-color: rgba(52, 211, 153, 0.3);
+      background: var(--bg-card);
+    }
+
+    .swagger-ui .opblock.opblock-get .opblock-summary-method {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      text-shadow: none;
+      font-family: var(--font);
+    }
+
+    .swagger-ui .opblock.opblock-get .opblock-summary { border-color: var(--border); }
+    .swagger-ui .opblock.opblock-get .opblock-summary-description { color: var(--text-secondary); font-size: 14px; }
+
+    .swagger-ui .opblock.opblock-post {
+      border-color: rgba(192, 132, 252, 0.3);
+      background: var(--bg-card);
+    }
+
+    .swagger-ui .opblock.opblock-post .opblock-summary-method {
+      background: rgba(192, 132, 252, 0.15);
+      color: var(--accent);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      text-shadow: none;
+      font-family: var(--font);
+    }
+
+    .swagger-ui .opblock.opblock-post .opblock-summary { border-color: var(--border); }
+    .swagger-ui .opblock.opblock-post .opblock-summary-description { color: var(--text-secondary); font-size: 14px; }
+
+    .swagger-ui .opblock .opblock-section-header {
+      background: var(--bg-secondary);
+      border: none;
+      box-shadow: none;
+      padding: 12px 20px;
+      min-height: auto;
+    }
+
+    .swagger-ui .opblock .opblock-section-header h4 {
+      font-family: var(--font);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .swagger-ui .opblock .opblock-section-header label {
+      font-family: var(--font);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .swagger-ui .opblock .parameter__name {
+      font-family: var(--font);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .swagger-ui .opblock .parameter__type {
+      font-family: var(--mono-font);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .swagger-ui .opblock .parameter__in {
+      font-family: var(--font);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .swagger-ui .opblock .parameters-col_description {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .swagger-ui .opblock table thead tr td,
+    .swagger-ui .opblock table thead tr th {
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .swagger-ui .opblock table tbody tr td { border-bottom: 1px solid var(--border); }
+    .swagger-ui table, .swagger-ui table th, .swagger-ui table td { color: var(--text-secondary); }
+
+    .swagger-ui .responses-inner h4,
+    .swagger-ui .responses-inner h5 {
+      font-family: var(--font);
+      color: var(--text-primary);
+    }
+
+    .swagger-ui .response-col_status {
+      font-family: var(--mono-font);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .swagger-ui .response-col_description { color: var(--text-secondary); }
+    .swagger-ui .response-col_links { color: var(--text-muted); }
+
+    .swagger-ui .highlight-code {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .swagger-ui .highlight-code .microlight {
+      font-family: var(--mono-font);
+      font-size: 13px;
+      background: var(--bg-primary) !important;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .swagger-ui .model-box {
+      background: var(--bg-primary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .swagger-ui .model,
+    .swagger-ui .model-title {
+      font-family: var(--mono-font);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .swagger-ui .model .property.primitive { color: var(--accent); }
+    .swagger-ui .prop-type { color: var(--green); }
+    .swagger-ui .prop-format { color: var(--text-muted); }
+
+    .swagger-ui .btn {
+      font-family: var(--font);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 18px;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      background: var(--bg-card);
+      box-shadow: none;
+    }
+
+    .swagger-ui .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .swagger-ui .btn.execute {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .swagger-ui .btn.execute:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .swagger-ui .btn.cancel {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .swagger-ui .btn.cancel:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .swagger-ui .btn-done { color: var(--accent); }
+
+    .swagger-ui .try-out__btn {
+      font-family: var(--font);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+    }
+
+    .swagger-ui .try-out__btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .swagger-ui input[type=text],
+    .swagger-ui select,
+    .swagger-ui textarea {
+      background: var(--bg-primary) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius-sm) !important;
+      color: var(--text-primary) !important;
+      font-family: var(--font) !important;
+      font-size: 13px !important;
+      padding: 8px 12px !important;
+    }
+
+    .swagger-ui input[type=text]:focus,
+    .swagger-ui select:focus,
+    .swagger-ui textarea:focus {
+      outline: none !important;
+      border-color: var(--accent) !important;
+    }
+
+    .swagger-ui select {
+      background-image: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="%23a0a0b8"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>') !important;
+      background-repeat: no-repeat !important;
+      background-position: right 8px center !important;
+      background-size: 16px !important;
+      padding-right: 32px !important;
+      appearance: none !important;
+    }
+
+    .swagger-ui textarea {
+      font-family: var(--mono-font) !important;
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+      min-height: 60px;
+    }
+
+    .swagger-ui label {
+      font-family: var(--font);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .swagger-ui .markdown p,
+    .swagger-ui .markdown li,
+    .swagger-ui .renderedMarkdown p,
+    .swagger-ui .renderedMarkdown li {
+      color: var(--text-secondary);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .swagger-ui .markdown code,
+    .swagger-ui .renderedMarkdown code {
+      font-family: var(--mono-font);
+      background: var(--bg-card);
+      color: var(--accent);
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .swagger-ui .markdown a,
+    .swagger-ui .renderedMarkdown a { color: var(--accent); }
+    .swagger-ui .markdown a:hover,
+    .swagger-ui .renderedMarkdown a:hover { color: var(--accent-hover); }
+
+    .swagger-ui .responses-header td {
+      font-family: var(--font);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .swagger-ui .response-header { border-bottom: 1px solid var(--border); }
+    .swagger-ui .responses-inner td { border-bottom: 1px solid var(--border); }
+    .swagger-ui a { color: var(--accent); }
+    .swagger-ui a:hover { color: var(--accent-hover); }
+    .swagger-ui .opblock-summary-control { outline: none; }
+    .swagger-ui .loading-container { padding: 40px 0; }
+    .swagger-ui .loading-container .loading { color: var(--text-muted); font-family: var(--font); }
+    .swagger-ui .errors-information { font-family: var(--font); color: var(--red); }
+
+    .swagger-ui .curl-command {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .swagger-ui .curl-command .microlight {
+      font-family: var(--mono-font);
+      font-size: 13px;
+      background: var(--bg-primary) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .swagger-ui .dialog-ux .modal-ux {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .swagger-ui .dialog-ux .modal-ux-header { border-bottom: 1px solid var(--border); }
+    .swagger-ui .dialog-ux .modal-ux-header h3 { font-family: var(--font); color: var(--text-primary); }
+    .swagger-ui .dialog-ux .modal-ux-content h4 { font-family: var(--font); color: var(--text-primary); }
+
+    .swagger-ui .dialog-ux .modal-ux-content p {
+      font-family: var(--font);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .swagger-ui .auth-container { border-bottom: 1px solid var(--border); }
+    .swagger-ui .auth-container .auth-url { color: var(--text-muted); font-size: 13px; }
+
+    .swagger-ui .auth-container input[type=text] {
+      background: var(--bg-primary) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .swagger-ui .auth-btn-wrapper { border-top: 1px solid var(--border); padding-top: 16px; }
+    .swagger-ui .auth-container .errors { color: var(--red); }
+    .swagger-ui .auth-container .scope .checkbox { color: var(--text-secondary); }
+    .swagger-ui .auth-container .checkbox input[type=checkbox] + label { color: var(--text-secondary); }
+    .swagger-ui .auth-container .flow { font-family: var(--font); color: var(--text-muted); }
+    .swagger-ui .auth-container .wrapper { padding: 0; }
+
+    .swagger-ui .opblock-body pre,
+    .swagger-ui .highlight-code,
+    .swagger-ui .model-box {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .swagger-ui .footer { display: none; }
+
+    .swagger-ui .copy-to-clipboard {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .swagger-ui .copy-to-clipboard button { color: var(--text-muted); }
+    .swagger-ui .copy-to-clipboard button:hover { color: var(--text-primary); }
+
+    .swagger-ui .model .brace-open,
+    .swagger-ui .model .brace-close { color: var(--text-muted); }
+
+    .swagger-ui .model-toggle { color: var(--text-muted); }
+    .swagger-ui .model-toggle::after { opacity: 0.5; }
+    .swagger-ui .model-container { background: transparent; border-radius: var(--radius-sm); }
+
+    .swagger-ui .expansion-control {
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 12px;
+    }
+
+    .swagger-ui .expansion-control svg { fill: var(--text-muted); }
+    .swagger-ui .loading-container::before { background: var(--accent); }
+
+    .swagger-ui .errors-wrapper {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: var(--radius);
+    }
+
+    .swagger-ui .errors-wrapper .error-wrapper {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .swagger-ui .errors-wrapper hgroup h4 {
+      font-family: var(--font);
+      color: var(--red);
+    }
+
+    .swagger-ui .errors-wrapper hgroup h4 svg { fill: var(--red); }
+
+    .swagger-ui .opblock-description-wrapper p,
+    .swagger-ui .opblock-external-docs-wrapper p,
+    .swagger-ui .opblock-title_normal {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .swagger-ui .inline-model {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .swagger-ui .model-title {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .swagger-ui .model-title .model-title__text {
+      font-family: var(--font);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="swagger-nav">
+    <div class="swagger-nav-inner">
+      <a href="/" class="logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+          <path d="M10 22V10l12 6-12 6z" fill="#0F172A"/>
+        </svg>
+        <span>FreeAPI</span>
+      </a>
+      <div class="swagger-nav-links">
+        <a href="/">Home</a>
+        <a href="/docs" class="active">API Reference</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="swagger-ui"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    SwaggerUIBundle({
+      url: '/openapi.json',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      presets: [
+        SwaggerUIBundle.presets.apis,
+        SwaggerUIBundle.SwaggerUIStandalonePreset
+      ],
+      plugins: [
+        SwaggerUIBundle.plugins.DownloadUrl
+      ],
+      layout: 'BaseLayout',
+      defaultModelsExpandDepth: 1,
+      defaultModelExpandDepth: 1,
+      docExpansion: 'list',
+      filter: true,
+      showExtensions: true,
+      showCommonExtensions: true,
+      tryItOutEnabled: true,
+    });
+  </script>
+</body>
+</html>

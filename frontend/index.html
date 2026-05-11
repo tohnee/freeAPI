@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeAPI — Free LLM API Aggregation</title>
+<meta name="description" content="Unified access to multiple LLMs through a single OpenAI-compatible API. Free, open-source, self-hostable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+        <path d="M10 22V10l12 6-12 6z" fill="#0F172A"/>
+      </svg>
+      <span>FreeAPI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#demo">API Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+      <a href="https://github.com" target="_blank" class="nav-github">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">v0.1.0 — Open Source</div>
+    <h1 class="hero-title">
+      <span class="gradient-text">Free LLM API</span>
+      <br>Aggregation Platform
+    </h1>
+    <p class="hero-subtitle">
+      Unified access to multiple open-source LLMs through a single OpenAI-compatible API.
+      Self-host, zero cost, full control.
+    </p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn btn-primary">
+        Try the API
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/docs" class="btn btn-secondary">
+        Read Docs
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-value" data-target="108">0</span>
+        <span class="stat-label">Tests Passing</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" data-target="12">0</span>
+        <span class="stat-label">Endpoints</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" data-target="6">0</span>
+        <span class="stat-label">DB Tables</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">100%</span>
+        <span class="stat-label">Open Source</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">Why FreeAPI?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>OpenAI Compatible</h3>
+      <p>Drop-in replacement. Use existing SDKs and libraries with zero code changes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>
+      </div>
+      <h3>Multi-Provider Routing</h3>
+      <p>Smart routing by latency + reliability + status scoring.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+      </div>
+      <h3>Health Monitoring</h3>
+      <p>State machine: active → degraded → down. P50/P95/P99 latency.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <h3>Rate Limiting</h3>
+      <p>Distributed Redis TokenBucket. In-memory fallback.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <h3>Abuse Prevention</h3>
+      <p>Content filtering, injection detection, quotas, audit logging.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+      <h3>Fully Configurable</h3>
+      <p>Self-host with custom providers, routing, limits, and filters.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="section-label">Live Demo</div>
+  <h2 class="section-title">Try the API</h2>
+  <p class="section-desc">Send a chat completion request. No auth needed for this demo.</p>
+  <div class="demo-container">
+    <div class="demo-input">
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-tab="request">Request</button>
+        <button class="demo-tab" data-tab="curl">cURL</button>
+        <button class="demo-tab" data-tab="python">Python</button>
+      </div>
+      <div class="demo-panel active" id="panel-request">
+        <div class="demo-params">
+          <label>
+            <span>Model</span>
+            <select id="demo-model">
+              <option value="gpt-4">gpt-4</option>
+              <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+            </select>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea id="demo-message" rows="2">Explain quantum computing in one sentence</textarea>
+          </label>
+        </div>
+        <button class="btn btn-primary" id="demo-send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Send Request
+        </button>
+      </div>
+      <div class="demo-panel" id="panel-curl">
+        <pre><code>curl -X POST http://localhost:8000/api/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{
+    "model": "gpt-4",
+    "messages": [{"role": "user", "content": "Hello"}]
+  }'</code></pre>
+      </div>
+      <div class="demo-panel" id="panel-python">
+        <pre><code>import openai
+
+client = openai.OpenAI(
+    base_url="http://localhost:8000/api/v1",
+    api_key="your-api-key"
+)
+
+r = client.chat.completions.create(
+    model="gpt-4",
+    messages=[{"role": "user", "content": "Hello"}]
+)
+print(r.choices[0].message.content)</code></pre>
+      </div>
+    </div>
+    <div class="demo-output">
+      <div class="demo-output-header">
+        <span>Response</span>
+        <span class="demo-status" id="demo-status">Ready</span>
+      </div>
+      <div class="demo-output-body" id="demo-output">
+        <div class="demo-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          <p>Send a request to see the response</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-title">Free. Forever.</h2>
+  <p class="section-desc">No hidden costs. No API key required for basic usage.</p>
+  <div class="pricing-cards">
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Open Source</div>
+      <h3>Self-Hosted</h3>
+      <div class="pricing-amount">
+        <span class="amount">$0</span>
+        <span class="period">forever</span>
+      </div>
+      <ul class="pricing-features">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Unlimited API calls</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> All models included</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Rate limiting &amp; auth</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Health monitoring</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Content filtering</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> 108+ passing tests</li>
+      </ul>
+      <a href="https://github.com" target="_blank" class="btn btn-primary pricing-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="docs" class="endpoints">
+  <div class="section-label">API Reference</div>
+  <h2 class="section-title">All Endpoints</h2>
+  <div class="endpoints-list" id="endpoints-list">
+    <div class="endpoint-item"><div class="endpoint-method">GET</div><div class="endpoint-path">/health</div><div class="endpoint-desc">Server health check</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">POST</div><div class="endpoint-path">/api/auth/register</div><div class="endpoint-desc">Register new user</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">POST</div><div class="endpoint-path">/api/auth/login</div><div class="endpoint-desc">Login &amp; get JWT</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">POST</div><div class="endpoint-path">/api/v1/chat/completions</div><div class="endpoint-desc">Chat (OpenAI compatible)</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">POST</div><div class="endpoint-path">/api/v1/embeddings</div><div class="endpoint-desc">Generate embeddings</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">GET</div><div class="endpoint-path">/api/v1/models</div><div class="endpoint-desc">List available models</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">GET</div><div class="endpoint-path">/api/v1/usage</div><div class="endpoint-desc">Usage &amp; quota</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">POST</div><div class="endpoint-path">/api/v1/providers/contribute</div><div class="endpoint-desc">Contribute a provider</div></div>
+    <div class="endpoint-item"><div class="endpoint-method">GET</div><div class="endpoint-path">/docs</div><div class="endpoint-desc">Swagger UI docs</div></div>
+  </div>
+  <div class="endpoints-cta">
+    <a href="/docs" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Full API Documentation
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="logo">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+          <path d="M10 22V10l12 6-12 6z" fill="#0F172A"/>
+        </svg>
+        <span>FreeAPI</span>
+      </a>
+      <p>Free, open-source LLM API aggregation platform.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#demo">API Demo</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developers</h4>
+        <a href="/docs">API Reference</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <h4>Stack</h4>
+        <span>Python/FastAPI</span>
+        <span>PostgreSQL</span>
+        <span>Redis</span>
+        <span>Celery</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 FreeAPI. Open source under MIT License.</p>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

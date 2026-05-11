@@ -1,0 +1,29 @@
+# Environment
+.env
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+.playwright-mcp/
+
+# OMC internal state
+.omc/
+
+# Internal docs (not for public)
+docs/superpowers/
+
+# OS files
+.DS_Store
